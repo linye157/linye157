@@ -17,4 +17,3 @@ I build tool-using LLM agents and retrieval systems, with a focus on evaluation 
 - **gptme** · Closed Chat Completions responses when streams stop early [#5430](https://github.com/gptme/gptme/pull/5430) and counted only distinct files against the context scout limit [#5283](https://github.com/gptme/gptme/pull/5283).
 - **MinerU** · Prevented digits on separate OCR lines from being concatenated in Basic table cells [#5807](https://github.com/opendatalab/MinerU/pull/5807).
 - **PyTorch Lightning** · Aligned the W&B artifact download return type with nonzero ranks returning `None` [#22221](https://github.com/Lightning-AI/pytorch-lightning/pull/22221).
-- **umamusume-rag** · Fixed truncation reporting when one line contains multiple search matches [#2](https://github.com/quantumxiaol/umamusume-rag/pull/2).
