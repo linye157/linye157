@@ -13,5 +13,6 @@ I build tool-using LLM agents and retrieval systems, with a focus on evaluation 
 - **MinerU** · Fixed missing separators between numeric identifiers on separate OCR lines in Basic table cells [#5807](https://github.com/opendatalab/MinerU/pull/5807).
 - **PyTorch Lightning** · Corrected the W&B artifact download return contract for nonzero ranks [#22221](https://github.com/Lightning-AI/pytorch-lightning/pull/22221).
 - **gptme** · Fixed HTTP resource leaks when OpenAI-compatible streaming responses are terminated early [#5430](https://github.com/gptme/gptme/pull/5430).
+- **Inspect AI** · Fixed OpenAI Responses API tool-search replay by preserving execution modes and provider call IDs [#6837](https://github.com/UKGovernmentBEIS/inspect_ai/pull/6837).
 
 [All public pull requests](https://github.com/search?q=is%3Apr+author%3Alinye157&type=pullrequests)
