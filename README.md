@@ -1,6 +1,6 @@
 # Lian Shun
 
-M.S. student in Artificial Intelligence at **Northeastern University (China)** · Class of 2027  
+M.S. & B.Eng. in Artificial Intelligence, School of Computer Science and Engineering, **Northeastern University (China)** · Class of 2027  
 I build tool-using LLM agents and retrieval systems, with a focus on evaluation and reliability.
 
 **Stack** · Python, PyTorch, FastAPI, Qdrant, MCP
