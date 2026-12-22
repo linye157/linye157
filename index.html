@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="连顺，东北大学人工智能硕士研究生。游戏本地化、智能体记忆、检索增强生成与开源项目。">
+<title>连顺 · Lian Shun</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="assets/mark.svg">
+</head>
+<body id="top">
+<header><nav class="wrap" aria-label="主导航">
+<a class="brand" href="#top"><img width="28" height="28" src="assets/mark.svg" alt="">Lian Shun</a>
+<a href="#projects">项目</a><a href="#open">开源</a><a href="#experience">履历</a>
+<a class="small" href="assets/Lian-Shun.pdf">简历<span> PDF</span></a>
+</nav></header>
+<main>
+<section class="hero wrap">
+<div>
+<p class="kicker">东北大学 &nbsp; / &nbsp; 人工智能硕士研究生 &nbsp; / &nbsp; 2027 届</p>
+<h1>连顺 <span>Lian Shun</span></h1>
+<h2>大模型应用与 Agent 研发</h2>
+<p class="intro">我在叠纸游戏做过多语种翻译和对话记忆，也在宝信软件开发过工业预警助手。我关心智能体如何检索证据、调用工具，让人能核对每一步判断。</p>
+<div class="actions"><a class="primary" href="#projects">浏览项目</a><a class="github" href="https://github.com/linye157"><svg viewBox="0 0 16 16" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.08.55-.17.55-.38l-.01-1.49c-2.23.49-2.7-.94-2.7-.94-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.22.83 1.22.83.71 1.22 1.87.87 2.33.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.6 7.6 0 0 1 8 3.89c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.74.54 1.49l-.01 2.16c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></div>
+</div>
+<img class="wave" src="assets/field.svg" alt="" width="520" height="380">
+</section>
+<section id="projects" class="wrap block">
+<h2>代表项目 <span>Selected work</span></h2>
+<div class="grid">
+<article>
+<div class="org"><img src="assets/papergames.png" alt="">叠纸游戏<time>2026.05 – 09</time></div>
+<h3>多语种游戏本地化</h3>
+<p>同一个角色在不同章节里，怎样保持相同的说话风格？我负责把初译、质检与修复串起来，让译文能参考角色过去的台词。</p>
+<details><summary>查看翻译流程</summary>
+<p>翻译前，结合关键词和语义检索找回术语与历史译文，按角色、语气和情绪重排。翻译后，多个智能体分别核对术语、语义、占位符、当地表达与性别一致性。</p>
+<p>用角色风格鲜明的语料进行监督微调，再从模型回答中筛选风格差异明显的样本做偏好优化。质检和修复时可以对照模型生成的参考译文。</p>
+</details>
+</article>
+<article>
+<div class="org"><img src="assets/baosight.png" alt="">上海宝信软件<time>2025.09 – 2026.02</time></div>
+<h3>连铸漏钢预警 Agent</h3>
+<p>工程师复核报警时，需要知道过去有没有类似的温度变化。我开发的工作台把曲线、相似案例和报警依据放在一起。</p>
+<details><summary>查看复核方法</summary>
+<p>先按预测置信度分流。对于难以直接判定的样本，把温度曲线编码为向量，检索历史记录，要求模型在分析中列出对应的案例编号。</p>
+<p>评测时按浇次隔离样本，避免检索到同一次生产中的相邻记录。分开检查引用是否存在、案例标签是否支持结论，缺少可比案例时给出明确提示。</p>
+</details>
+</article>
+<article>
+<div class="org"><img src="assets/papergames.png" alt="">叠纸游戏<time>2026.05 – 09</time></div>
+<h3>陪伴机器人的跨会话记忆</h3>
+<p>一次对话结束后，哪些事值得留下？我参与记忆模块开发，把即时回答与记忆整理分开，让下一次对话能接着上一次的话题。</p>
+<details><summary>查看检索实验</summary>
+<p>每条提取的事实都关联原始对话。智能体先检索相关线索，证据不足时再继续查找。后续轮次可以复用已有证据。</p>
+<p>在 MuSiQue 的 100 道多跳问题上，对比单次检索和按需多步检索，相关段落召回率从 57.4% 提升到 92.8%。该指标衡量找到证据的能力。</p></details>
+</article>
+<article>
+<div class="org"><img src="assets/papergames.png" alt="">叠纸游戏<time>2026.05 – 09</time></div>
+<h3>游戏剧情与公告审核</h3>
+<p>换了人名和场景的故事，可能仍保留相同的情节。我参与事件检索和模型评测，研究如何区分真正的情节关联与表面相似。</p>
+<details><summary>查看评测设计</summary>
+<p>先从文本中提取角色、冲突、转折和结果，再结合词库与向量检索找到相关历史事件，交给模型复核。</p>
+<p>加入措辞相似但内容合规的对照样本，分别检查初筛和复核的误报与漏检，据此选择承担两项任务的模型。</p></details>
+</article>
+</div>
+</section>
+<section id="open" class="wrap block">
+<h2>开源项目与贡献 <span>Open source</span></h2>
+<div class="repos">
+<a href="https://github.com/linye157/PaperRAGonDeerFlow"><strong>Deer-Scholar</strong><span>本地论文问答，用 Qdrant 和 Ollama 检索原文，回答附带可核对的 arXiv 引用。</span><b>项目仓库</b></a>
+<a href="https://github.com/linye157/TimeMixerpp"><strong>TimeMixer++ Agent</strong><span>把时间序列分类模型封装成工具，支持通过自然语言发起分析。</span><b>项目仓库</b></a>
+<a href="https://github.com/google/adk-python/pull/8343"><strong>Google ADK</strong><span>修复并行工具写入同一字段时，较早的值覆盖最新状态的问题。</span><b>PR #8343</b></a>
+<a href="https://github.com/bytedance/deer-flow/pull/8831"><strong>DeerFlow</strong><span>修复上下文压缩时空归档导致历史记录丢失的问题。</span><b>PR #8831</b></a>
+<a href="https://github.com/NousResearch/hermes-agent/pull/146708"><strong>Hermes Agent</strong><span>修复会话缺少来源信息时消息投递崩溃的问题。</span><b>PR #146708</b></a>
+<a href="https://github.com/UKGovernmentBEIS/inspect_ai/pull/6837"><strong>Inspect AI</strong><span>在评测回放时保留工具搜索的执行模式和调用编号。</span><b>PR #6837</b></a>
+</div>
+</section>
+<section class="wrap block" id="experience">
+<h2>教育与实习 <span>Experience</span></h2>
+<div class="history">
+<div><time>2024.09 – 2027.07（预计）</time><h3>东北大学</h3>人工智能硕士 · 推荐免试</div>
+<div><time>2026.05 – 2026.09</time><h3>叠纸游戏</h3>技术研究院 · 大模型算法实习生</div>
+<div><time>2020.09 – 2024.07</time><h3>东北大学</h3>人工智能本科 · 计算机科学与工程学院</div>
+<div><time>2025.09 – 2026.02</time><h3>上海宝信软件</h3>冶炼信息部 · AI 算法实习生</div>
+</div></section>
+</main>
+<footer class="wrap"><strong>连顺 · Lian Shun</strong><a href="assets/Lian-Shun.pdf" download>下载简历</a><a href="https://github.com/linye157">GitHub</a><a href="#top">回到顶部</a></footer>
+</body></html>
