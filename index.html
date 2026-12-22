@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="连顺，东北大学人工智能硕士研究生。游戏本地化、智能体记忆、检索增强生成与开源项目。">
 <title>连顺 · Lian Shun</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261222-2">
 <link rel="icon" href="assets/mark.svg">
 </head>
 <body id="top">
@@ -20,7 +20,7 @@
 <p class="kicker">东北大学 &nbsp; / &nbsp; 人工智能硕士研究生 &nbsp; / &nbsp; 2027 届</p>
 <h1>连顺 <span>Lian Shun</span></h1>
 <h2>大模型应用与 Agent 研发</h2>
-<p class="intro">我在叠纸游戏做过多语种翻译和对话记忆，也在宝信软件开发过工业预警助手。我关心智能体如何检索证据、调用工具，让人能核对每一步判断。</p>
+<p class="intro">我在东北大学读研，先后在宝信软件和叠纸游戏实习。前一份实习里，我帮工程师从温度曲线中找出相似的报警案例。到了叠纸，我主要做游戏台词的翻译和质检。</p>
 <div class="actions"><a class="primary" href="#projects">浏览项目</a><a class="github" href="https://github.com/linye157"><svg viewBox="0 0 16 16" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.08.55-.17.55-.38l-.01-1.49c-2.23.49-2.7-.94-2.7-.94-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.22.83 1.22.83.71 1.22 1.87.87 2.33.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.6 7.6 0 0 1 8 3.89c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.74.54 1.49l-.01 2.16c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></div>
 </div>
 <img class="wave" src="assets/field.svg" alt="" width="520" height="380">
@@ -66,21 +66,279 @@
 </section>
 <section id="open" class="wrap block">
 <h2>开源项目与贡献 <span>Open source</span></h2>
-<div class="repos">
-<a href="https://github.com/linye157/PaperRAGonDeerFlow"><strong>Deer-Scholar</strong><span>本地论文问答，用 Qdrant 和 Ollama 检索原文，回答附带可核对的 arXiv 引用。</span><b>项目仓库</b></a>
-<a href="https://github.com/linye157/TimeMixerpp"><strong>TimeMixer++ Agent</strong><span>把时间序列分类模型封装成工具，支持通过自然语言发起分析。</span><b>项目仓库</b></a>
-<a href="https://github.com/google/adk-python/pull/8343"><strong>Google ADK</strong><span>修复并行工具写入同一字段时，较早的值覆盖最新状态的问题。</span><b>PR #8343</b></a>
-<a href="https://github.com/bytedance/deer-flow/pull/8831"><strong>DeerFlow</strong><span>修复上下文压缩时空归档导致历史记录丢失的问题。</span><b>PR #8831</b></a>
-<a href="https://github.com/NousResearch/hermes-agent/pull/146708"><strong>Hermes Agent</strong><span>修复会话缺少来源信息时消息投递崩溃的问题。</span><b>PR #146708</b></a>
-<a href="https://github.com/UKGovernmentBEIS/inspect_ai/pull/6837"><strong>Inspect AI</strong><span>在评测回放时保留工具搜索的执行模式和调用编号。</span><b>PR #6837</b></a>
+<div class="oss-tools" hidden>
+  <label><span class="sr-only">筛选贡献状态</span>
+    <select id="filter" aria-controls="records">
+      <option value="all">全部记录</option>
+      <option value="merged">已合并</option>
+      <option value="adopted">另行合入</option>
+      <option value="open">开放中</option>
+      <option value="closed">已关闭</option>
+      <option value="own">个人项目</option>
+    </select>
+  </label>
+  <input id="find" aria-label="搜索项目、机构或 PR 编号" type="search" placeholder="搜索项目、机构或 PR 编号" aria-controls="records">
+  <span id="total" role="status"></span>
 </div>
+<div id="records" tabindex="0" role="region" aria-label="开源记录，可上下滚动">
+<div class="contribution">
+  <div class="project-info"><h3><a href="https://github.com/google/adk-python">Google ADK</a></h3><span>Google</span><p>智能体开发与编排框架</p></div>
+  <ul>
+    <li data-status="closed" data-adopted>
+      <div class="pr-meta"><a href="https://github.com/google/adk-python/pull/8343">原 PR #8343</a><span class="state">已关闭</span><a class="follow" href="https://github.com/google/adk-python/commit/0cef686bbd5c5e250e3fa2ffdebaa10ab847986f">Copybara 已合入 0cef686</a></div>
+      <p>修复并行工具写入同一字段时旧值覆盖新值的问题，补充乱序写入测试。</p>
+    </li>
+  </ul>
+</div>
+<div class="contribution">
+  <div class="project-info"><h3><a href="https://github.com/bytedance/deer-flow">DeerFlow</a></h3><span>字节跳动</span><p>面向长任务的多智能体框架</p></div>
+  <ul>
+    <li data-status="merged">
+      <div class="pr-meta"><a href="https://github.com/bytedance/deer-flow/pull/8831">PR #8831</a><span class="state">已合并</span><a class="follow" href="https://github.com/bytedance/deer-flow/issues/8830">问题记录 #8830</a></div>
+      <p>压缩上下文时保留可检索的历史记录，避免空归档清除已有内容。</p>
+    </li>
+    <li data-status="open">
+      <div class="pr-meta"><a href="https://github.com/bytedance/deer-flow/pull/8800">PR #8800</a><span class="state">开放中</span></div>
+      <p>多个数据库共用存储目录时，避免清理程序误删其他数据库仍在使用的上传文件。</p>
+    </li>
+  </ul>
+</div>
+<div class="contribution">
+  <div class="project-info"><h3><a href="https://github.com/NousResearch/hermes-agent">Hermes Agent</a></h3><span>Nous Research</span><p>支持长期记忆和工具调用的个人助手</p></div>
+  <ul>
+    <li data-status="closed" data-adopted>
+      <div class="pr-meta"><a href="https://github.com/NousResearch/hermes-agent/pull/146708">原 PR #146708</a><span class="state">已关闭</span><a class="follow" href="https://github.com/NousResearch/hermes-agent/pull/147746">维护者已合入 #147746</a></div>
+      <p>修复会话缺少来源信息时消息投递崩溃的问题，并补充回归测试。</p>
+    </li>
+    <li data-status="open" data-adopted>
+      <div class="pr-meta"><a href="https://github.com/NousResearch/hermes-agent/pull/146559">原 PR #146559</a><span class="state">开放中</span><a class="follow" href="https://github.com/NousResearch/hermes-agent/pull/162229">维护者已合入 #162229</a></div>
+      <p>避免 Amazon Bedrock 的两种认证方式在同一请求中冲突。</p>
+    </li>
+    <li data-status="open">
+      <div class="pr-meta"><a href="https://github.com/NousResearch/hermes-agent/pull/74723">PR #74723</a><span class="state">开放中</span><a class="follow" href="https://github.com/NousResearch/hermes-agent/pull/148370">相关插件 #148370</a></div>
+      <p>复现工具调用被当作普通文本输出的问题，并提交重试方案。后续插件引用了这份复现记录。</p>
+    </li>
+  </ul>
+</div>
+<div class="contribution">
+  <div class="project-info"><h3><a href="https://github.com/UKGovernmentBEIS/inspect_ai">Inspect AI</a></h3><span>英国 AI 安全研究所</span><p>大语言模型评测框架</p></div>
+  <ul>
+    <li data-status="merged">
+      <div class="pr-meta"><a href="https://github.com/UKGovernmentBEIS/inspect_ai/pull/6837">PR #6837</a><span class="state">已合并</span></div>
+      <p>在评测回放中保留工具搜索的执行模式和调用编号。</p>
+    </li>
+    <li data-status="merged">
+      <div class="pr-meta"><a href="https://github.com/UKGovernmentBEIS/inspect_ai/pull/6848">PR #6848</a><span class="state">已合并</span></div>
+      <p>评测开始前检查缓存过期时间，让配置错误更早暴露。</p>
+    </li>
+  </ul>
+</div>
+<div class="contribution">
+  <div class="project-info"><h3><a href="https://github.com/truera/trulens">TruLens</a></h3><span>TruEra / Snowflake</span><p>大模型应用追踪与评测工具</p></div>
+  <ul>
+    <li data-status="merged">
+      <div class="pr-meta"><a href="https://github.com/truera/trulens/pull/3120">PR #3120</a><span class="state">已合并</span><a class="follow" href="https://github.com/truera/trulens/pull/3089">版本发布 #3089</a></div>
+      <p>修复上下文相关性评分时，提示词遗漏少样本示例的问题。</p>
+    </li>
+  </ul>
+</div>
+<div class="contribution">
+  <div class="project-info"><h3><a href="https://github.com/opendatalab/MinerU">MinerU</a></h3><span>上海人工智能实验室 · OpenDataLab</span><p>文档解析工具</p></div>
+  <ul>
+    <li data-status="merged">
+      <div class="pr-meta"><a href="https://github.com/opendatalab/MinerU/pull/5807">PR #5807</a><span class="state">已合并</span></div>
+      <p>保留表格单元格内的 OCR 换行，避免把不同行的数字拼成一个数。</p>
+    </li>
+  </ul>
+</div>
+<div class="contribution">
+  <div class="project-info"><h3><a href="https://github.com/Lightning-AI/pytorch-lightning">PyTorch Lightning</a></h3><span>Lightning AI</span><p>PyTorch 训练框架</p></div>
+  <ul>
+    <li data-status="merged">
+      <div class="pr-meta"><a href="https://github.com/Lightning-AI/pytorch-lightning/pull/22221">PR #22221</a><span class="state">已合并</span></div>
+      <p>修正 W&B 模型文件下载接口的返回类型，覆盖非主进程返回空值的情况。</p>
+    </li>
+    <li data-status="open">
+      <div class="pr-meta"><a href="https://github.com/Lightning-AI/pytorch-lightning/pull/22206">PR #22206</a><span class="state">开放中</span></div>
+      <p>为 LightningCLI 增加可选回调，把训练配置保存到对应的 MLflow 实验。</p>
+    </li>
+    <li data-status="open">
+      <div class="pr-meta"><a href="https://github.com/Lightning-AI/pytorch-lightning/pull/22150">PR #22150</a><span class="state">开放中</span></div>
+      <p>支持用正则表达式指定哪些模块不参与低精度量化。</p>
+    </li>
+  </ul>
+</div>
+<div class="contribution">
+  <div class="project-info"><h3><a href="https://github.com/gptme/gptme">gptme</a></h3><span>gptme 社区</span><p>终端编程助手</p></div>
+  <ul>
+    <li data-status="merged">
+      <div class="pr-meta"><a href="https://github.com/gptme/gptme/pull/5430">PR #5430</a><span class="state">已合并</span></div>
+      <p>流式生成提前结束时关闭模型响应，释放连接。</p>
+    </li>
+    <li data-status="merged">
+      <div class="pr-meta"><a href="https://github.com/gptme/gptme/pull/5283">PR #5283</a><span class="state">已合并</span></div>
+      <p>按去重后的文件数计算上下文额度，避免重复文件占用名额。</p>
+    </li>
+  </ul>
+</div>
+<div class="contribution">
+  <div class="project-info"><h3><a href="https://github.com/quantumxiaol/umamusume-rag">umamusume-rag</a></h3><span>quantumxiaol</span><p>游戏资料检索与问答</p></div>
+  <ul>
+    <li data-status="merged">
+      <div class="pr-meta"><a href="https://github.com/quantumxiaol/umamusume-rag/pull/2">PR #2</a><span class="state">已合并</span><a class="follow" href="https://github.com/quantumxiaol/umamusume-rag/issues/1">问题记录 #1</a></div>
+      <p>修正一行中多次命中关键词时误报结果被截断的问题。</p>
+    </li>
+  </ul>
+</div>
+<div class="contribution">
+  <div class="project-info"><h3><a href="https://github.com/optuna/optuna">Optuna</a></h3><span>Optuna 社区</span><p>自动超参数优化框架</p></div>
+  <ul>
+    <li data-status="open">
+      <div class="pr-meta"><a href="https://github.com/optuna/optuna/pull/7012">PR #7012</a><span class="state">开放中</span></div>
+      <p>修正小数步长下的浮点边界误差，避免采样器遗漏候选值。</p>
+    </li>
+  </ul>
+</div>
+<div class="contribution">
+  <div class="project-info"><h3><a href="https://github.com/EleutherAI/lm-evaluation-harness">LM Evaluation Harness</a></h3><span>EleutherAI</span><p>语言模型基准评测工具</p></div>
+  <ul>
+    <li data-status="open">
+      <div class="pr-meta"><a href="https://github.com/EleutherAI/lm-evaluation-harness/pull/4690">PR #4690</a><span class="state">开放中</span></div>
+      <p>在计算 Brier 分数前校验标准答案，阻止多个正确选项引发错误计分。</p>
+    </li>
+  </ul>
+</div>
+<div class="contribution">
+  <div class="project-info"><h3><a href="https://github.com/vibrantlabsai/ragas">Ragas</a></h3><span>Vibrant Labs</span><p>检索增强生成与模型评测框架</p></div>
+  <ul>
+    <li data-status="open">
+      <div class="pr-meta"><a href="https://github.com/vibrantlabsai/ragas/pull/3171">PR #3171</a><span class="state">开放中</span></div>
+      <p>生成测试集时，若已设置忽略异常，则跳过失败任务并保留成功结果。</p>
+    </li>
+  </ul>
+</div>
+<div class="contribution">
+  <div class="project-info"><h3><a href="https://github.com/evidentlyai/evidently">Evidently</a></h3><span>Evidently AI</span><p>模型与数据质量监控工具</p></div>
+  <ul>
+    <li data-status="open">
+      <div class="pr-meta"><a href="https://github.com/evidentlyai/evidently/pull/2004">PR #2004</a><span class="state">开放中</span></div>
+      <p>在文档中补充本地监控面板的演示入口。</p>
+    </li>
+  </ul>
+</div>
+<div class="contribution">
+  <div class="project-info"><h3><a href="https://github.com/langchain-ai/langchain-google">LangChain Google</a></h3><span>LangChain</span><p>对接 Google 模型的组件库</p></div>
+  <ul>
+    <li data-status="open">
+      <div class="pr-meta"><a href="https://github.com/langchain-ai/langchain-google/pull/2149">PR #2149</a><span class="state">开放中</span></div>
+      <p>转换 Gemini 工具参数时，保留数组元素已声明的对象类型和属性。</p>
+    </li>
+  </ul>
+</div>
+<div class="contribution">
+  <div class="project-info"><h3><a href="https://github.com/pipecat-ai/pipecat">Pipecat</a></h3><span>Pipecat 团队</span><p>实时语音与对话应用框架</p></div>
+  <ul>
+    <li data-status="open">
+      <div class="pr-meta"><a href="https://github.com/pipecat-ai/pipecat/pull/6991">PR #6991</a><span class="state">开放中</span></div>
+      <p>让 Moondream 配置校验离线运行，避免检查配置时发起网络请求。</p>
+    </li>
+  </ul>
+</div>
+<div class="contribution">
+  <div class="project-info"><h3><a href="https://github.com/guidance-ai/guidance">Guidance</a></h3><span>Guidance 团队</span><p>模型生成控制工具</p></div>
+  <ul>
+    <li data-status="open">
+      <div class="pr-meta"><a href="https://github.com/guidance-ai/guidance/pull/1559">PR #1559</a><span class="state">开放中</span></div>
+      <p>用示例解释停止正则表达式在生成词元边界处的匹配行为。</p>
+    </li>
+  </ul>
+</div>
+<div class="contribution">
+  <div class="project-info"><h3><a href="https://github.com/OpenPipe/ART">ART</a></h3><span>OpenPipe</span><p>智能体训练框架</p></div>
+  <ul>
+    <li data-status="open">
+      <div class="pr-meta"><a href="https://github.com/OpenPipe/ART/pull/1157">PR #1157</a><span class="state">开放中</span></div>
+      <p>统一工具参数的 JSON 格式，避免对话模板重复序列化参数。</p>
+    </li>
+  </ul>
+</div>
+<div class="contribution">
+  <div class="project-info"><h3><a href="https://github.com/unclecode/crawl4ai">Crawl4AI</a></h3><span>Crawl4AI 社区</span><p>网页内容提取工具</p></div>
+  <ul>
+    <li data-status="open">
+      <div class="pr-meta"><a href="https://github.com/unclecode/crawl4ai/pull/2480">PR #2480</a><span class="state">开放中</span></div>
+      <p>缓存读写时保留结构化 Markdown 的各个字段。</p>
+    </li>
+  </ul>
+</div>
+<div class="contribution">
+  <div class="project-info"><h3><a href="https://github.com/larksuite/cli">飞书 CLI</a></h3><span>飞书</span><p>飞书办公套件命令行工具</p></div>
+  <ul>
+    <li data-status="open">
+      <div class="pr-meta"><a href="https://github.com/larksuite/cli/pull/2875">PR #2875</a><span class="state">开放中</span></div>
+      <p>服务限流时保留刷新令牌，避免用户因短暂限流被迫重新登录。</p>
+    </li>
+    <li data-status="open">
+      <div class="pr-meta"><a href="https://github.com/larksuite/cli/pull/2874">PR #2874</a><span class="state">开放中</span></div>
+      <p>调整长英文邮件的编码方式，避免自动换行截断单词或 HTML 属性。</p>
+    </li>
+  </ul>
+</div>
+<div class="contribution">
+  <div class="project-info"><h3><a href="https://github.com/QwenLM/Qwen-Agent">Qwen-Agent</a></h3><span>阿里云 · 通义千问</span><p>智能体开发与评测框架</p></div>
+  <ul>
+    <li data-status="open">
+      <div class="pr-meta"><a href="https://github.com/QwenLM/Qwen-Agent/pull/1021">PR #1021</a><span class="state">开放中</span></div>
+      <p>修正行程规划评测的提示文案，使景点安排的时间要求与实际判定规则一致。</p>
+    </li>
+  </ul>
+</div>
+<div class="contribution">
+  <div class="project-info"><h3><a href="https://github.com/qdrant/qdrant-client">Qdrant Client</a></h3><span>Qdrant</span><p>向量数据库 Python 客户端</p></div>
+  <ul>
+    <li data-status="closed">
+      <div class="pr-meta"><a href="https://github.com/qdrant/qdrant-client/pull/1720">PR #1720</a><span class="state">已关闭</span><a class="follow" href="https://github.com/qdrant/qdrant-client/issues/1719">问题记录 #1719</a></div>
+      <p>提议让 upsert 接受元组等序列。维护者决定保留现有接口。</p>
+    </li>
+  </ul>
+</div>
+<div class="contribution">
+  <div class="project-info"><h3><a href="https://github.com/PrefectHQ/fastmcp">FastMCP</a></h3><span>Prefect</span><p>MCP 服务与客户端开发框架</p></div>
+  <ul>
+    <li data-status="closed">
+      <div class="pr-meta"><a href="https://github.com/PrefectHQ/fastmcp/pull/6312">PR #6312</a><span class="state">已关闭</span></div>
+      <p>提议在命令行工具生成的脚本中启用已安装的任务支持。维护者决定暂不调整。</p>
+    </li>
+  </ul>
+</div>
+<div class="contribution">
+  <div class="project-info"><h3><a href="https://github.com/deepset-ai/haystack">Haystack</a></h3><span>deepset</span><p>检索增强生成应用框架</p></div>
+  <ul>
+    <li data-status="closed">
+      <div class="pr-meta"><a href="https://github.com/deepset-ai/haystack/pull/13556">PR #13556</a><span class="state">已关闭</span><a class="follow" href="https://github.com/deepset-ai/haystack/pull/13615">替代方案 #13615</a></div>
+      <p>为答案中的文档引用增加格式校验。维护者最终采用了另一份实现。</p>
+    </li>
+  </ul>
+</div>
+<div class="contribution personal">
+  <div class="project-info"><h3><a href="https://github.com/linye157/PaperRAGonDeerFlow">Deer-Scholar</a></h3><span>个人项目</span><p>本地论文问答</p></div>
+  <ul><li data-status="own"><a href="https://github.com/linye157/PaperRAGonDeerFlow">查看仓库</a><p>用 Qdrant 和 Ollama 检索本地论文，回答附带 arXiv 编号和原文片段。</p></li></ul>
+</div>
+<div class="contribution personal">
+  <div class="project-info"><h3><a href="https://github.com/linye157/TimeMixerpp">TimeMixer++ Agent</a></h3><span>个人项目</span><p>时间序列分析</p></div>
+  <ul><li data-status="own"><a href="https://github.com/linye157/TimeMixerpp">查看仓库</a><p>把时间序列分类模型封装成工具，支持用自然语言发起分析。</p></li></ul>
+</div>
+<p id="empty" hidden>没有匹配的记录。<button type="button">清除筛选</button></p>
+</div>
+<div class="oss-note"><span>原 PR 状态更新于 <time datetime="2026-12-22">2026.12.22</time></span><a href="https://github.com/search?q=is%3Apr+author%3Alinye157&amp;type=pullrequests">在 GitHub 查看最新状态</a></div>
+<script defer src="contributions.js?v=20261222-2"></script>
 </section>
 <section class="wrap block" id="experience">
 <h2>教育与实习 <span>Experience</span></h2>
 <div class="history">
-<div><time>2024.09 – 2027.07（预计）</time><h3>东北大学</h3>人工智能硕士 · 推荐免试</div>
+<div><time>2024.09 – 2027.07</time><h3>东北大学 · 硕士</h3>计算机科学与工程学院 · 人工智能专业</div>
 <div><time>2026.05 – 2026.09</time><h3>叠纸游戏</h3>技术研究院 · 大模型算法实习生</div>
-<div><time>2020.09 – 2024.07</time><h3>东北大学</h3>人工智能本科 · 计算机科学与工程学院</div>
+<div><time>2020.09 – 2024.07</time><h3>东北大学 · 本科</h3>计算机科学与工程学院 · 人工智能专业</div>
 <div><time>2025.09 – 2026.02</time><h3>上海宝信软件</h3>冶炼信息部 · AI 算法实习生</div>
 </div></section>
 </main>
