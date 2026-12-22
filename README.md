@@ -1,5 +1,7 @@
 # Lian Shun
 
+[个人主页 · Portfolio](https://linye157.github.io/linye157/) · [公开简历 · CV](https://linye157.github.io/linye157/assets/Lian-Shun.pdf)
+
 M.S. & B.Eng. in Artificial Intelligence, School of Computer Science and Engineering, **Northeastern University (China)** · Class of 2027  
 I build tool-using LLM agents and retrieval systems, with a focus on evaluation and reliability.
 
